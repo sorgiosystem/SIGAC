@@ -27,20 +27,7 @@ body {
   flex-direction: column;
 }
 
-/* Barra tricolor superior */
-.tricolor-bar {
-  height: 5px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    #ffcc00 0%,
-    #ffcc00 33.3%,
-    #003893 33.3%,
-    #003893 66.6%,
-    #cf142b 66.6%,
-    #cf142b 100%
-  );
-}
+
 
 /* Barra superior de sesión / usuario */
 .user-topbar {
