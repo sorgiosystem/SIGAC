@@ -26,10 +26,27 @@
   body {
     background: linear-gradient(180deg, #dde6f0 0%, #eef2f6 35%);
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 15px;
+    padding: 20px 15px;
+  }
+
+  /* Contenedor superior para el logo */
+  .brand-header {
+    text-align: center;
+    margin-bottom: 22px;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .brand-logo {
+    max-width: 220px;
+    height: auto;
+    display: inline-block;
+    /* Combina el fondo blanco de la imagen con el fondo de la página */
+    mix-blend-mode: multiply; 
   }
 
   .portal-container {
@@ -42,35 +59,19 @@
     overflow: hidden;
   }
 
+
   .portal-header {
     background: linear-gradient(135deg, var(--ivss-navy), var(--ivss-blue));
-    padding: 20px 22px 18px;
+    padding: 18px 22px;
     text-align: center;
     color: #fff;
     border-bottom: 3px solid #082944;
   }
 
-  .inst-tag {
-    display: inline-block;
-    font-size: 0.7rem;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    background: rgba(255, 255, 255, 0.14);
-    padding: 3px 10px;
-    border-radius: 3px;
-    margin-bottom: 7px;
-    color: #e2edf7;
-    font-weight: 600;
-  }
-
-  .portal-header h1 {
-    font-size: 1.25rem;
-    margin-bottom: 4px;
-  }
-
   .portal-header p {
     font-size: 1.15rem;
-    color: #d6e6f5;
+    font-weight: 600;
+    color: #ffffff;
   }
 
   .portal-body {
@@ -81,11 +82,11 @@
     background: var(--ivss-light-blue);
     border-left: 4px solid var(--ivss-blue);
     color: var(--ivss-navy);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    padding: 8px 11px;
+    padding: 9px 12px;
     border-radius: 2px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
 
   .form-group {
@@ -293,6 +294,9 @@
   }
 
   @media (max-width: 480px) {
+    .brand-logo {
+      max-width: 180px;
+    }
     .portal-body {
       padding: 20px 18px;
     }
@@ -303,6 +307,13 @@
 </style>
 </head>
 <body>
+
+<!-- Logo superior -->
+<div class="brand-header">
+  <!-- Asegúrate de cambiar "522075.jpg" por la ruta real de tu imagen si está en otra carpeta -->
+  <img src="522075.jpg" alt="Sorgio Systems" class="brand-logo">
+</div>
+
 <div class="portal-container">
   <div class="tricolor-bar"></div>
   <div class="portal-header">
