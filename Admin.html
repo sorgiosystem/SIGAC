@@ -41,6 +41,64 @@
     background: linear-gradient(90deg, #ffcc00 0%, #ffcc00 33.3%, #003893 33.3%, #003893 66.6%, #cf142b 66.6%, #cf142b 100%);
   }
 
+  /* Barra superior de sesión / usuario */
+  .user-topbar {
+    background-color: #082944;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 8px 24px;
+    font-size: 0.82rem;
+  }
+
+  .user-topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .user-session-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .user-role-badge {
+    background: #155b94;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 2px 9px;
+    border-radius: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .user-meta-text {
+    color: #d6e6f5;
+  }
+
+  .btn-topbar-logout {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .btn-topbar-logout:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
   /* Encabezado institucional */
   .portal-header {
     background: linear-gradient(135deg, var(--ivss-navy) 0%, var(--ivss-blue) 100%);
@@ -378,6 +436,20 @@
 
 <div class="tricolor-bar"></div>
 
+<!-- Barra superior con datos de usuario y rol -->
+<div class="user-topbar" id="user-topbar">
+  <div class="user-topbar-inner">
+    <div class="user-session-info">
+      <span class="user-role-badge" id="topbar-rol">SIN ROL</span>
+      <span><strong id="topbar-nombre">Usuario Invitado</strong></span>
+      <span class="user-meta-text" id="topbar-id">ID: No disponible</span>
+    </div>
+    <button type="button" class="btn-topbar-logout" id="btn-topbar-action" onclick="cerrarSesionPortal()">
+      Cerrar Sesión
+    </button>
+  </div>
+</div>
+
 <header class="portal-header">
   <div class="header-inner">
     <div>
@@ -516,36 +588,104 @@
 </footer>
 
 <script>
-  // Puedes sustituir estas URLs por los enlaces reales de cada módulo en tu Google Sites o GitHub
+  // Cambia esta URL por la dirección real de tu página de inicio / login si está en otro archivo o dominio
+  const URL_LOGIN = "index.html";
+
   const ENLACES_MODULOS = {
     inspeccion: {
       titulo: "Módulo de Inspección — Acceso Operativo",
       descripcion: "Aquí puedes conectar el enlace directo a tu formulario o panel de inspecciones técnicas, registro de actas y reportes de supervisión.",
-      url: "" // Ejemplo: "https://sites.google.com/view/sorgiosystem-siac/inspeccion"
+      url: ""
     },
     presupuesto: {
       titulo: "Módulo de Presupuesto — Acceso Operativo",
       descripcion: "Aquí puedes conectar el enlace directo a tu control de partidas presupuestarias, disponibilidad financiera y reportes de ejecución.",
-      url: "" // Ejemplo: "https://sites.google.com/view/sorgiosystem-siac/presupuesto"
+      url: ""
     },
     contratos: {
       titulo: "Módulo de Administración de Contratos — Acceso Operativo",
       descripcion: "Aquí puedes conectar el enlace directo al expediente de contratos, control de valuaciones, fianzas y vencimientos.",
-      url: "" // Ejemplo: "https://sites.google.com/view/sorgiosystem-siac/contratos"
+      url: ""
     }
   };
+
+  function obtenerUsuarioSesion() {
+    // 1. Revisa parámetros en la URL (útil al redirigir entre distintos dominios/orígenes)
+    const params = new URLSearchParams(window.location.search);
+    const nombreUrl = params.get("nombre");
+    const cedulaUrl = params.get("cedula") || params.get("usuario");
+    const rolUrl = params.get("rol");
+
+    if (nombreUrl || cedulaUrl || rolUrl) {
+      const datosUrl = {
+        nombre: nombreUrl || "Usuario",
+        cedula: cedulaUrl || "",
+        usuario: cedulaUrl || "",
+        rol: rolUrl || "usuario"
+      };
+      try {
+        sessionStorage.setItem("usuario_sesion", JSON.stringify(datosUrl));
+      } catch (_) {}
+      return datosUrl;
+    }
+
+    // 2. Revisa sessionStorage
+    try {
+      const raw = sessionStorage.getItem("usuario_sesion");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") return parsed;
+      }
+    } catch (_) {}
+
+    return null;
+  }
+
+  function cargarDatosUsuarioTopbar() {
+    const usuario = obtenerUsuarioSesion();
+    const elNombre = document.getElementById("topbar-nombre");
+    const elId = document.getElementById("topbar-id");
+    const elRol = document.getElementById("topbar-rol");
+    const btnAccion = document.getElementById("btn-topbar-action");
+
+    if (!usuario) {
+      elRol.textContent = "SIN SESIÓN";
+      elNombre.textContent = "Usuario no identificado";
+      elId.textContent = "Identificación: No disponible";
+      btnAccion.textContent = "Iniciar Sesión";
+      return;
+    }
+
+    const nombre = String(usuario.nombre || "Usuario").trim();
+    const id = String(usuario.cedula || usuario.usuario || "No disponible").trim();
+    const rol = String(usuario.rol || "usuario").trim().toUpperCase();
+
+    elRol.textContent = rol;
+    elNombre.textContent = nombre;
+    elId.textContent = "Identificación: " + id;
+    btnAccion.textContent = "Cerrar Sesión";
+  }
+
+  function cerrarSesionPortal() {
+    try {
+      sessionStorage.removeItem("usuario_sesion");
+    } catch (_) {}
+    if (URL_LOGIN) {
+      window.location.href = URL_LOGIN;
+    } else {
+      cargarDatosUsuarioTopbar();
+    }
+  }
 
   function abrirModulo(clave) {
     const mod = ENLACES_MODULOS[clave];
     if (!mod) return;
 
-    // Si configuras una URL en ENLACES_MODULOS, redirige automáticamente
     if (mod.url && mod.url.trim().startsWith("https://")) {
       window.location.href = mod.url.trim();
       return;
     }
 
-    // Si aún no tiene URL asignada, muestra el panel informativo en pantalla
     const panel = document.getElementById("detail-panel");
     document.getElementById("detail-title").innerText = mod.titulo;
     document.getElementById("detail-content").innerText = mod.descripcion;
@@ -556,6 +696,8 @@
   function cerrarDetalle() {
     document.getElementById("detail-panel").classList.remove("active");
   }
+
+  document.addEventListener("DOMContentLoaded", cargarDatosUsuarioTopbar);
 </script>
 
 </body>
