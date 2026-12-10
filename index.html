@@ -15,7 +15,14 @@
     --text-main: #1e293b;
     --text-muted: #526071;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
   body {
     background: linear-gradient(180deg, #dde6f0 0%, #eef2f6 35%);
     display: flex;
@@ -24,85 +31,280 @@
     min-height: 100vh;
     padding: 15px;
   }
+
+  .tricolor-bar {
+    height: 5px;
+    width: 100%;
+    background: linear-gradient(90deg, #ffcc00 0%, #ffcc00 33.3%, #003893 33.3%, #003893 66.6%, #cf142b 66.6%, #cf142b 100%);
+  }
+
   .portal-container {
-    width: 100%; max-width: 440px; background: #fff;
-    border-radius: 5px; box-shadow: 0 6px 18px rgba(11,59,96,.12);
-    border: 1px solid #d5dfe9; overflow: hidden;
- 
+    width: 100%;
+    max-width: 440px;
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0 6px 18px rgba(11, 59, 96, 0.12);
+    border: 1px solid #d5dfe9;
+    overflow: hidden;
+  }
+
   .portal-header {
-    background: linear-gradient(135deg,var(--ivss-navy),var(--ivss-blue));
-    padding: 20px 22px 18px; text-align: center; color: #fff; border-bottom: 3px solid #082944;
+    background: linear-gradient(135deg, var(--ivss-navy), var(--ivss-blue));
+    padding: 20px 22px 18px;
+    text-align: center;
+    color: #fff;
+    border-bottom: 3px solid #082944;
   }
+
   .inst-tag {
-    display: inline-block; font-size:.7rem; letter-spacing:1.4px; text-transform:uppercase;
-    background:rgba(255,255,255,.14); padding:3px 10px; border-radius:3px;
-    margin-bottom:7px; color:#e2edf7; font-weight:600;
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.14);
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 7px;
+    color: #e2edf7;
+    font-weight: 600;
   }
-  .portal-header h1 { font-size:1.25rem; margin-bottom:4px; }
-  .portal-header p { font-size:1.30rem; color:#d6e6f5; }
-  .portal-body { padding:24px 26px; }
+
+  .portal-header h1 {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
+
+  .portal-header p {
+    font-size: 1.15rem;
+    color: #d6e6f5;
+  }
+
+  .portal-body {
+    padding: 24px 26px;
+  }
+
   .section-banner {
-    background:var(--ivss-light-blue); border-left:4px solid var(--ivss-blue);
-    color:var(--ivss-navy); font-size:.8rem; font-weight:600;
-    padding:8px 11px; border-radius:2px; margin-bottom:16px;
+    background: var(--ivss-light-blue);
+    border-left: 4px solid var(--ivss-blue);
+    color: var(--ivss-navy);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 8px 11px;
+    border-radius: 2px;
+    margin-bottom: 16px;
   }
-  .form-group { margin-bottom:15px; }
-  .form-group label { display:block; font-size:.82rem; font-weight:700; color:var(--text-main); margin-bottom:5px; }
-  .input-wrapper { display:flex; border:1px solid var(--border-color); border-radius:3px; overflow:hidden; background:#fff; }
-  .input-wrapper:focus-within { border-color:var(--ivss-blue); box-shadow:0 0 0 2px rgba(21,91,148,.18); }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 5px;
+  }
+
+  .input-wrapper {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .input-wrapper:focus-within {
+    border-color: var(--ivss-blue);
+    box-shadow: 0 0 0 2px rgba(21, 91, 148, 0.18);
+  }
+
   .prefix-select {
-    background:#f1f5f9; border:0; border-right:1px solid var(--border-color);
-    padding:0 11px; font-weight:700; color:var(--ivss-navy); outline:none; cursor:pointer;
+    background: #f1f5f9;
+    border: 0;
+    border-right: 1px solid var(--border-color);
+    padding: 0 11px;
+    font-weight: 700;
+    color: var(--ivss-navy);
+    outline: none;
+    cursor: pointer;
   }
-  input[type="text"],input[type="password"] {
-    width:100%; padding:9px 12px; border:0; outline:none;
-    font-size:.91rem; color:var(--text-main);
+
+  input[type="text"],
+  input[type="password"] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 0;
+    outline: none;
+    font-size: 0.91rem;
+    color: var(--text-main);
   }
+
   .captcha-box {
-    background:#f8fafc; border:1px solid #cbd5e1; border-radius:3px;
-    padding:8px 12px; display:flex; justify-content:space-between; align-items:center; gap:10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
   }
+
   .captcha-code {
-    font-family:'Courier New',monospace; font-size:1.15rem; font-weight:bold;
-    letter-spacing:4px; color:var(--ivss-navy);
-    background:repeating-linear-gradient(45deg,#e2e8f0,#e2e8f0 5px,#f1f5f9 5px,#f1f5f9 10px);
-    padding:4px 10px; border-radius:3px; border:1px dashed #94a3b8; user-select:none;
+    font-family: 'Courier New', monospace;
+    font-size: 1.15rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: var(--ivss-navy);
+    background: repeating-linear-gradient(45deg, #e2e8f0, #e2e8f0 5px, #f1f5f9 5px, #f1f5f9 10px);
+    padding: 4px 10px;
+    border-radius: 3px;
+    border: 1px dashed #94a3b8;
+    user-select: none;
   }
+
   .captcha-input {
-    width:110px!important; border:1px solid var(--border-color)!important;
-    border-radius:3px; text-align:center; font-weight:700; text-transform:uppercase;
+    width: 110px !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 3px;
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
   }
+
   .btn-submit {
-    width:100%; background:linear-gradient(180deg,var(--ivss-blue),var(--ivss-navy));
-    color:#fff; border:1px solid #082944; padding:11px; font-size:.9rem;
-    font-weight:700; letter-spacing:.5px; border-radius:3px; cursor:pointer; margin-top:6px;
+    width: 100%;
+    background: linear-gradient(180deg, var(--ivss-blue), var(--ivss-navy));
+    color: #fff;
+    border: 1px solid #082944;
+    padding: 11px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-top: 6px;
   }
-  .btn-submit:hover { background:var(--ivss-blue-hover); }
-  .btn-submit:disabled { background:#94a3b8; border-color:#94a3b8; cursor:not-allowed; }
+
+  .btn-submit:hover {
+    background: var(--ivss-blue-hover);
+  }
+
+  .btn-submit:disabled {
+    background: #94a3b8;
+    border-color: #94a3b8;
+    cursor: not-allowed;
+  }
+
   .links-container {
-    margin-top:16px; display:flex; justify-content:space-between; font-size:.82rem;
-    border-top:1px solid #e2e8f0; padding-top:14px;
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 14px;
   }
-  .nav-link { color:var(--ivss-blue); font-weight:600; cursor:pointer; }
-  .nav-link:hover { color:var(--ivss-navy); text-decoration:underline; }
-  .alert { padding:10px 12px; border-radius:3px; font-size:.83rem; margin-bottom:15px; display:none; text-align:center; font-weight:500; }
-  .alert-error { background:#fef2f2; color:#991b1b; border:1px solid #fca5a5; }
-  .alert-success { background:#eff6ff; color:#1e40af; border:1px solid #93c5fd; }
-  .portal-footer { background:#f1f5f9; padding:12px 15px; text-align:center; font-size:.75rem; color:var(--text-muted); border-top:1px solid #dce4ee; }
-  .view-section { display:none; }
-  .view-section.active { display:block; }
-  #dashboard-view { text-align:center; padding:20px 15px; }
+
+  .nav-link {
+    color: var(--ivss-blue);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav-link:hover {
+    color: var(--ivss-navy);
+    text-decoration: underline;
+  }
+
+  .alert {
+    padding: 10px 12px;
+    border-radius: 3px;
+    font-size: 0.83rem;
+    margin-bottom: 15px;
+    display: none;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .alert-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+  }
+
+  .alert-success {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+  }
+
+  .portal-footer {
+    background: #f1f5f9;
+    padding: 12px 15px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-top: 1px solid #dce4ee;
+  }
+
+  .view-section {
+    display: none;
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  #dashboard-view {
+    text-align: center;
+    padding: 20px 15px;
+  }
+
   .user-badge {
-    display:inline-block; background:var(--ivss-light-blue); color:var(--ivss-navy);
-    padding:4px 14px; border-radius:3px; font-size:.78rem; font-weight:700;
-    letter-spacing:.6px; margin-bottom:12px; border:1px solid #bfd7ed;
+    display: inline-block;
+    background: var(--ivss-light-blue);
+    color: var(--ivss-navy);
+    padding: 4px 14px;
+    border-radius: 3px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    margin-bottom: 12px;
+    border: 1px solid #bfd7ed;
   }
-  .data-card { background:#f8fafc; border:1px solid #dbe4ee; border-radius:4px; padding:14px; margin:14px 0; text-align:left; font-size:.85rem; }
-  .data-card p { margin-bottom:6px; }
-  .btn-logout { margin-top:12px; background:#475569; color:#fff; border:0; padding:9px 20px; border-radius:3px; cursor:pointer; }
+
+  .data-card {
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-radius: 4px;
+    padding: 14px;
+    margin: 14px 0;
+    text-align: left;
+    font-size: 0.85rem;
+  }
+
+  .data-card p {
+    margin-bottom: 6px;
+  }
+
+  .btn-logout {
+    margin-top: 12px;
+    background: #475569;
+    color: #fff;
+    border: 0;
+    padding: 9px 20px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+
   @media (max-width: 480px) {
-    .portal-body { padding:20px 18px; }
-    .links-container { gap:12px; }
+    .portal-body {
+      padding: 20px 18px;
+    }
+    .links-container {
+      gap: 12px;
+    }
   }
 </style>
 </head>
@@ -265,6 +467,25 @@
     if (vistaId === "login-view") generarCaptcha();
   }
 
+  function guardarSesionUsuario(usuario) {
+    try {
+      sessionStorage.setItem("usuario_sesion", JSON.stringify(usuario));
+    } catch (_) {}
+  }
+
+  function construirUrlConUsuario(destino, usuario) {
+    try {
+      const url = new URL(destino, window.location.href);
+      const id = usuario.cedula || usuario.usuario || "";
+      if (usuario.nombre) url.searchParams.set("nombre", String(usuario.nombre));
+      if (id) url.searchParams.set("cedula", String(id));
+      if (usuario.rol) url.searchParams.set("rol", String(usuario.rol));
+      return url.toString();
+    } catch (_) {
+      return destino;
+    }
+  }
+
   function navegarDestino(destino) {
     if (!/^https:\/\//i.test(destino)) return;
     try {
@@ -280,10 +501,13 @@
       mostrarAlerta("Respuesta de usuario inválida.", "error");
       return;
     }
+    guardarSesionUsuario(usuario);
+
     const destino = obtenerUrlPorRol(usuario.rol);
     if (destino) {
+      const destinoFinal = construirUrlConUsuario(destino, usuario);
       mostrarAlerta("Acceso autorizado. Redirigiendo...", "success");
-      setTimeout(() => navegarDestino(destino), 250);
+      setTimeout(() => navegarDestino(destinoFinal), 250);
     } else {
       mostrarDashboard(usuario);
     }
@@ -341,7 +565,7 @@
     }
 
     const contrasena = document.getElementById("login-pass").value;
-    enviarPeticion({ accion:"login", usuario, contrasena }, document.getElementById("btn-login"), "CONSULTAR / ENTRAR", function(data) {
+    enviarPeticion({ accion: "login", usuario, contrasena }, document.getElementById("btn-login"), "ENTRAR", function(data) {
       if (data && data.status === "success" && data.usuario) {
         redirigirPorRol(data.usuario);
       } else {
@@ -369,10 +593,10 @@
       return;
     }
 
-    enviarPeticion({ accion:"registro", usuario, nombre, contrasena, claveSecreta }, document.getElementById("btn-registro"), "COMPLETAR REGISTRO", function(data) {
+    enviarPeticion({ accion: "registro", usuario, nombre, contrasena, claveSecreta }, document.getElementById("btn-registro"), "COMPLETAR REGISTRO", function(data) {
       if (data && data.status === "success") {
         event.target.reset();
-        cambiarVista("login-view","Autenticación de Usuario");
+        cambiarVista("login-view", "Autenticación de Usuario");
         mostrarAlerta(data.mensaje || "Registro completado.", "success");
       } else {
         mostrarAlerta(data && data.mensaje ? data.mensaje : "No fue posible completar el registro.", "error");
@@ -391,10 +615,10 @@
     const claveSecreta = document.getElementById("rec-secreta").value.trim();
     const nuevaContrasena = document.getElementById("rec-nueva-pass").value;
 
-    enviarPeticion({ accion:"recuperar", usuario, claveSecreta, nuevaContrasena }, document.getElementById("btn-recuperar"), "RESTABLECER CONTRASEÑA", function(data) {
+    enviarPeticion({ accion: "recuperar", usuario, claveSecreta, nuevaContrasena }, document.getElementById("btn-recuperar"), "RESTABLECER CONTRASEÑA", function(data) {
       if (data && data.status === "success") {
         event.target.reset();
-        cambiarVista("login-view","Autenticación de Usuario");
+        cambiarVista("login-view", "Autenticación de Usuario");
         mostrarAlerta(data.mensaje || "Contraseña restablecida.", "success");
       } else {
         mostrarAlerta(data && data.mensaje ? data.mensaje : "No fue posible restablecer la contraseña.", "error");
@@ -403,15 +627,18 @@
   });
 
   function mostrarDashboard(usuario) {
-    cambiarVista("dashboard-view","Panel de Usuario");
+    cambiarVista("dashboard-view", "Panel de Usuario");
     document.getElementById("user-name").textContent = String(usuario.nombre || "Usuario");
     document.getElementById("user-id").textContent = "Identificación: " + String(usuario.cedula || usuario.usuario || "No disponible");
     document.getElementById("user-rol").textContent = String(usuario.rol || "usuario").toUpperCase();
   }
 
   function cerrarSesion() {
+    try {
+      sessionStorage.removeItem("usuario_sesion");
+    } catch (_) {}
     document.getElementById("login-form").reset();
-    cambiarVista("login-view","Autenticación de Usuario");
+    cambiarVista("login-view", "Autenticación de Usuario");
   }
 
   document.addEventListener("DOMContentLoaded", generarCaptcha);
