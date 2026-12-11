@@ -2,9 +2,10 @@
   'use strict';
 
   const STORAGE_KEY = 'sigac_presupuestos_guardados_v1';
+  const SCRIPT_URL_KEY = 'sigac_apps_script_url_v1';
 
-  // Pega aquí la URL de implementación (/exec) de tu Google Apps Script
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxKQByQ8tjDT2VMiI7mSuNP5POGo_Lvw2HbOrrRvuRPXVSDDl3jjNia5W_NEsUoTnl-/exec';
+  // URL base opcional; si configuras una nueva desde la interfaz, se prioriza automáticamente
+  const DEFAULT_APPS_SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_IMPLEMENTACION_EXEC';
 
   const UNIDADES_COVENIN = [
     'm²', 'm³', 'ml', 'kgf', 'ton', 'und', 'pza', 'pto', 'sg', 'gl', 'día', 'hr', 'ha'
@@ -18,6 +19,8 @@
     currentDate: document.getElementById('current-date'),
     savedCount: document.getElementById('saved-count'),
     statusBadge: document.getElementById('budget-status-badge'),
+    sheetsStatusDot: document.getElementById('sheets-status-dot'),
+    sheetsStatusText: document.getElementById('sheets-status-text'),
     codigoObra: document.getElementById('codigo-obra'),
     fechaPresupuesto: document.getElementById('fecha-presupuesto'),
     plazoEjecucion: document.getElementById('plazo-ejecucion'),
@@ -40,10 +43,67 @@
     summaryGrandTotal: document.getElementById('summary-grand-total'),
     historyModal: document.getElementById('history-modal'),
     historyListContainer: document.getElementById('history-list-container'),
+    sheetsConfigModal: document.getElementById('sheets-config-modal'),
+    inputAppsScriptUrl: document.getElementById('input-apps-script-url'),
     csvFileInput: document.getElementById('csv-file-input'),
     toastContainer: document.getElementById('toast-container'),
     btnSaveBudget: document.getElementById('btn-save-budget')
   };
+
+  // Obtiene siempre la URL activa más reciente (prioriza la guardada en el navegador)
+  function getActiveScriptUrl() {
+    const savedUrl = (localStorage.getItem(SCRIPT_URL_KEY) || '').trim();
+    if (savedUrl) return savedUrl;
+
+    const fallbackUrl = (DEFAULT_APPS_SCRIPT_URL || '').trim();
+    if (fallbackUrl && !fallbackUrl.startsWith('PEGA_AQUI')) {
+      return fallbackUrl;
+    }
+    return '';
+  }
+
+  function refreshSheetsConnectionIndicator() {
+    const activeUrl = getActiveScriptUrl();
+    if (!els.sheetsStatusText) return;
+
+    if (activeUrl) {
+      els.sheetsStatusText.textContent = 'Sistema en línea • Google Sheets: Conectado';
+      if (els.sheetsStatusDot) els.sheetsStatusDot.style.backgroundColor = '#10b981';
+    } else {
+      els.sheetsStatusText.textContent = 'Sistema en línea • Google Sheets: Pendiente de configurar URL';
+      if (els.sheetsStatusDot) els.sheetsStatusDot.style.backgroundColor = '#f59e0b';
+    }
+  }
+
+  function openSheetsConfigModal() {
+    if (!els.sheetsConfigModal || !els.inputAppsScriptUrl) return;
+    els.inputAppsScriptUrl.value = getActiveScriptUrl();
+    els.sheetsConfigModal.classList.add('open');
+    els.inputAppsScriptUrl.focus();
+  }
+
+  function saveSheetsUrlFromModal() {
+    if (!els.inputAppsScriptUrl) return;
+    const cleanUrl = els.inputAppsScriptUrl.value.trim();
+
+    if (!cleanUrl) {
+      localStorage.removeItem(SCRIPT_URL_KEY);
+      refreshSheetsConnectionIndicator();
+      els.sheetsConfigModal.classList.remove('open');
+      showToast('URL de Google Sheets limpiada.');
+      return;
+    }
+
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(cleanUrl)) {
+      showToast('Verifique que la URL termine en /exec y provenga de Google Apps Script.', 'error');
+      return;
+    }
+
+    localStorage.setItem(SCRIPT_URL_KEY, cleanUrl);
+    refreshSheetsConnectionIndicator();
+    els.sheetsConfigModal.classList.remove('open');
+    showToast('Nueva implementación de Google Sheets vinculada correctamente.', 'success');
+  }
 
   // Inicialización
   function init() {
@@ -51,6 +111,7 @@
     bindEvents();
     addEmptyRow();
     updateSavedCounter();
+    refreshSheetsConnectionIndicator();
     recalculateTotals();
   }
 
@@ -311,7 +372,9 @@
   }
 
   async function syncBudgetToGoogleSheets(record) {
-    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('PEGA_AQUI')) {
+    const targetUrl = getActiveScriptUrl();
+    if (!targetUrl) {
+      showToast('Configure primero la URL de implementación (/exec) en "Conexión Sheets".', 'error');
       return;
     }
 
@@ -320,7 +383,7 @@
     els.btnSaveBudget.textContent = 'SINCRONIZANDO CON GOOGLE SHEETS...';
 
     try {
-      const response = await fetch(APPS_SCRIPT_URL, {
+      const response = await fetch(targetUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(record)
@@ -367,7 +430,6 @@
       grandTotal
     };
 
-    // 1. Respaldo inmediato en localStorage
     const existing = getSavedBudgets();
     const idx = existing.findIndex((item) => item.id === record.id);
     if (idx >= 0) {
@@ -381,7 +443,6 @@
     markAsSaved();
     showToast(`Presupuesto ${record.id} guardado localmente en SIGAC.`, 'success');
 
-    // 2. Envío a Google Sheets mediante Apps Script
     await syncBudgetToGoogleSheets(record);
   }
 
@@ -463,7 +524,6 @@
     showToast('Registro eliminado del historial.');
   }
 
-  // Obra de Ejemplo Realista
   function loadSampleProject() {
     els.codigoObra.value = 'OBR-2026-014';
     els.plazoEjecucion.value = '60';
@@ -515,7 +575,6 @@
     showToast('Obra de ejemplo cargada para pruebas.', 'success');
   }
 
-  // Exportar e Importar CSV
   function exportToCsv() {
     const headers = ['Item', 'Codigo_COVENIN', 'Descripcion', 'Unidad', 'Cantidad', 'Precio_Unitario', 'Total_Parcial'];
     const rows = partidas.map((p, i) => {
@@ -602,7 +661,6 @@
     showToast('Formulario reiniciado.');
   }
 
-  // Eventos
   function bindEvents() {
     document.getElementById('btn-add-row').addEventListener('click', () => addEmptyRow());
     document.getElementById('btn-add-row-bottom').addEventListener('click', () => addEmptyRow());
@@ -614,6 +672,22 @@
     document.getElementById('btn-clear-form').addEventListener('click', clearAllForm);
     els.btnSaveBudget.addEventListener('click', saveBudgetToStorage);
 
+    // Eventos del modal Conexión Sheets para nuevas implementaciones
+    const btnConfigSheets = document.getElementById('btn-config-sheets');
+    const btnCloseSheetsConfig = document.getElementById('btn-close-sheets-config');
+    const btnSaveSheetsUrl = document.getElementById('btn-save-sheets-url');
+
+    if (btnConfigSheets) btnConfigSheets.addEventListener('click', openSheetsConfigModal);
+    if (btnCloseSheetsConfig) {
+      btnCloseSheetsConfig.addEventListener('click', () => els.sheetsConfigModal.classList.remove('open'));
+    }
+    if (btnSaveSheetsUrl) btnSaveSheetsUrl.addEventListener('click', saveSheetsUrlFromModal);
+    if (els.sheetsConfigModal) {
+      els.sheetsConfigModal.addEventListener('click', (e) => {
+        if (e.target === els.sheetsConfigModal) els.sheetsConfigModal.classList.remove('open');
+      });
+    }
+
     els.rifContratista.addEventListener('input', handleRifMask);
     els.moneda.addEventListener('change', () => {
       renderTable();
@@ -622,7 +696,6 @@
     els.porcentajeIva.addEventListener('input', recalculateTotals);
     els.searchPartidas.addEventListener('input', renderTable);
 
-    // Delegación de eventos en la tabla
     els.tbody.addEventListener('input', (e) => {
       const target = e.target;
       const index = Number(target.dataset.index);
@@ -654,7 +727,6 @@
       if (action === 'delete') removeRow(index);
     });
 
-    // Modal Historial
     document.getElementById('btn-open-history').addEventListener('click', () => {
       renderHistoryModal();
       els.historyModal.classList.add('open');
