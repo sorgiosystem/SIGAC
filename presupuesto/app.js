@@ -5,7 +5,7 @@
   const SCRIPT_URL_KEY = 'sigac_apps_script_url_v1';
 
   // URL base opcional; si configuras una nueva desde la interfaz, se prioriza automáticamente
-  const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxKQByQ8tjDT2VMiI7mSuNP5POGo_Lvw2HbOrrRvuRPXVSDDl3jjNia5W_NEsUoTnl-/exec';
+  const DEFAULT_APPS_SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_IMPLEMENTACION_EXEC';
 
   const UNIDADES_COVENIN = [
     'm²', 'm³', 'ml', 'kgf', 'ton', 'und', 'pza', 'pto', 'sg', 'gl', 'día', 'hr', 'ha'
@@ -672,7 +672,6 @@
     document.getElementById('btn-clear-form').addEventListener('click', clearAllForm);
     els.btnSaveBudget.addEventListener('click', saveBudgetToStorage);
 
-    // Eventos del modal Conexión Sheets para nuevas implementaciones
     const btnConfigSheets = document.getElementById('btn-config-sheets');
     const btnCloseSheetsConfig = document.getElementById('btn-close-sheets-config');
     const btnSaveSheetsUrl = document.getElementById('btn-save-sheets-url');
