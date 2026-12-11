@@ -5,7 +5,7 @@
   const SCRIPT_URL_KEY = 'sigac_apps_script_url_v1';
 
   // URL base opcional; si configuras una nueva desde la interfaz, se prioriza automáticamente
-  const DEFAULT_APPS_SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_IMPLEMENTACION_EXEC';
+  const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxKQByQ8tjDT2VMiI7mSuNP5POGo_Lvw2HbOrrRvuRPXVSDDl3jjNia5W_NEsUoTnl-/exec';
 
   const UNIDADES_COVENIN = [
     'm²', 'm³', 'ml', 'kgf', 'ton', 'und', 'pza', 'pto', 'sg', 'gl', 'día', 'hr', 'ha'
