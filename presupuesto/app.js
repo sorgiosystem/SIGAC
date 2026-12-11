@@ -3,6 +3,9 @@
 
   const STORAGE_KEY = 'sigac_presupuestos_guardados_v1';
 
+  // Pega aquí la URL de implementación (/exec) de tu Google Apps Script
+  const APPS_SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_IMPLEMENTACION_EXEC';
+
   const UNIDADES_COVENIN = [
     'm²', 'm³', 'ml', 'kgf', 'ton', 'und', 'pza', 'pto', 'sg', 'gl', 'día', 'hr', 'ha'
   ];
@@ -38,7 +41,8 @@
     historyModal: document.getElementById('history-modal'),
     historyListContainer: document.getElementById('history-list-container'),
     csvFileInput: document.getElementById('csv-file-input'),
-    toastContainer: document.getElementById('toast-container')
+    toastContainer: document.getElementById('toast-container'),
+    btnSaveBudget: document.getElementById('btn-save-budget')
   };
 
   // Inicialización
@@ -81,7 +85,7 @@
     els.toastContainer.appendChild(toast);
     setTimeout(() => {
       toast.remove();
-    }, 3400);
+    }, 3600);
   }
 
   // Gestión de filas de partidas
@@ -266,7 +270,7 @@
     }
   }
 
-  // Validación y Guardado en LocalStorage
+  // Validación y Guardado en LocalStorage + Google Sheets
   function validateForm() {
     const requiredFields = [
       els.codigoObra,
@@ -306,7 +310,37 @@
     return true;
   }
 
-  function saveBudgetToStorage() {
+  async function syncBudgetToGoogleSheets(record) {
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('PEGA_AQUI')) {
+      return;
+    }
+
+    const originalText = els.btnSaveBudget.textContent;
+    els.btnSaveBudget.disabled = true;
+    els.btnSaveBudget.textContent = 'SINCRONIZANDO CON GOOGLE SHEETS...';
+
+    try {
+      const response = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(record)
+      });
+
+      const data = await response.json();
+      if (data && data.ok) {
+        showToast(`Sincronizado en Google Sheets (${data.codigoObra}).`, 'success');
+      } else {
+        showToast(`Error al guardar en Sheets: ${(data && data.error) || 'respuesta inválida'}`, 'error');
+      }
+    } catch (error) {
+      showToast('Guardado local OK, pero falló la conexión con Google Sheets.', 'error');
+    } finally {
+      els.btnSaveBudget.disabled = false;
+      els.btnSaveBudget.textContent = originalText;
+    }
+  }
+
+  async function saveBudgetToStorage() {
     if (!validateForm()) return;
 
     const subtotal = partidas.reduce((acc, p) => acc + (Number(p.cantidad) || 0) * (Number(p.precio) || 0), 0);
@@ -333,6 +367,7 @@
       grandTotal
     };
 
+    // 1. Respaldo inmediato en localStorage
     const existing = getSavedBudgets();
     const idx = existing.findIndex((item) => item.id === record.id);
     if (idx >= 0) {
@@ -344,7 +379,10 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
     updateSavedCounter();
     markAsSaved();
-    showToast(`Presupuesto ${record.id} guardado exitosamente en SIGAC.`, 'success');
+    showToast(`Presupuesto ${record.id} guardado localmente en SIGAC.`, 'success');
+
+    // 2. Envío a Google Sheets mediante Apps Script
+    await syncBudgetToGoogleSheets(record);
   }
 
   function getSavedBudgets() {
@@ -526,7 +564,6 @@
 
       for (let i = 1; i < lines.length; i++) {
         const cols = lines[i].split(separator).map((c) => c.replace(/^"|"$/g, '').trim());
-        // Soporta formato con columna Item inicial (7 cols) o directo (5 cols)
         const offset = cols.length >= 6 ? 1 : 0;
         const codigo = cols[offset] || '';
         const descripcion = cols[offset + 1] || '';
@@ -575,7 +612,7 @@
     els.csvFileInput.addEventListener('change', handleCsvImport);
     document.getElementById('btn-print').addEventListener('click', () => window.print());
     document.getElementById('btn-clear-form').addEventListener('click', clearAllForm);
-    document.getElementById('btn-save-budget').addEventListener('click', saveBudgetToStorage);
+    els.btnSaveBudget.addEventListener('click', saveBudgetToStorage);
 
     els.rifContratista.addEventListener('input', handleRifMask);
     els.moneda.addEventListener('change', () => {
