@@ -394,3 +394,16 @@ body {
     grid-template-columns: 1fr;
   }
 }
+.user-session-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.user-welcome {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: inherit;
+  white-space: nowrap;
+}
